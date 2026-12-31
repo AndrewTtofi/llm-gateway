@@ -1,5 +1,13 @@
 # LLM Gateway
 
+> [!IMPORTANT]
+> **This project is no longer maintained.** Development continues in
+> [ai-gateway](https://github.com/AndrewTtofi/ai-gateway), which starts from this code and
+> adds identity, policy and audit. This repository is archived and read-only.
+>
+> Published images up to v1.3.1 contain dependencies with known vulnerabilities and won't
+> be updated. Use ai-gateway for new deployments.
+
 A self-hosted gateway that sits between your applications and LLM providers. Apps talk to
 **one endpoint** in the OpenAI request format, which most SDKs and tools already speak. The gateway picks the provider, falls back when one
 fails, enforces per-key rate limits and budgets, and records what every request cost.
