@@ -9,6 +9,17 @@ Version plan: each completed phase bumps the minor version
 
 ## [Unreleased]
 
+### Security (dependencies)
+- `certifi` 2026.7.22 → 2026.11.20 (GHSA-6q48-6c7w-9gw2, critical) and `opentelemetry-api`
+  1.45.0 → 1.46.2 (CVE-2026-114603, CVE-2026-126360) in both lockfiles.
+
+### Changed
+- Dependencies: 20 Python packages, `filelock`, `setuptools`, Grafana 13.2.4 and its image
+  renderer, Prometheus 3.15.1, the Postgres and Caddy image rebuilds and
+  `actions/setup-python` 7.1.0.
+- `scripts/e2e_prod.sh` prints the error when the stack fails to start, and uses port 8443
+  instead of 80 and 443, which are taken on some CI runners.
+
 ### Added (testing, ADR 0026)
 - **Fuzzing (Hypothesis):** the API never answers 500 to any body, provider data fails cleanly, and accepted requests translate or are refused.
 - **Golden provider fixtures** (Anthropic, OpenAI chat, Responses API; streamed and not) replayed end to end. `tools/record_fixtures.py` swaps them for real recordings.
