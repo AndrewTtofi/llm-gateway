@@ -32,14 +32,14 @@ services:
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U gateway"], interval: 5s, retries: 10 }
 
   prometheus:
-    image: prom/prometheus:v3.15.0
+    image: prom/prometheus:v3.15.1
     volumes:
       - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./config/prometheus-rules.yml:/etc/prometheus/rules.yml:ro
     ports: ["127.0.0.1:9090:9090"]
 
   grafana:
-    image: grafana/grafana:13.2.3
+    image: grafana/grafana:13.2.4
     ports: ["127.0.0.1:3000:3000"]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: admin
@@ -60,7 +60,7 @@ services:
       postgres: { condition: service_healthy }
 
   renderer:   # Grafana's image renderer — only for docs screenshots
-    image: grafana/grafana-image-renderer:v5.12.5
+    image: grafana/grafana-image-renderer:v5.12.9
     profiles: ["screenshots"]
     environment:
       AUTH_TOKEN: ${GRAFANA_RENDERER_TOKEN:-dev-only-renderer-token}

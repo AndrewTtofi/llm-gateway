@@ -4,3 +4,9 @@ services:
   gateway:
     environment:
       GATEWAY_ENABLE_FAKE: "1"
+  # Not 80 and 443: on some CI runners 443 is already taken, and Caddy can't start.
+  # !override replaces the production list; without it Compose would add to it.
+  caddy:
+    ports: !override
+      - "127.0.0.1:8443:443"
+      - "127.0.0.1:8081:8081"
